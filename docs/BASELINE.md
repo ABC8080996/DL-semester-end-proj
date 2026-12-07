@@ -12,7 +12,7 @@
 
 ```powershell
 .\.venv\Scripts\python.exe .\make_demo.py
-.\.venv\Scripts\python.exe .\inspect_baseline.py --split val --index 0
+.\.venv\Scripts\python.exe .\_inspect_baseline.py --split val --index 0
 ```
 
 默认动画：outputs/demo/demo.gif；同行保存 source.png 和 demo_camera.json。
@@ -44,7 +44,7 @@ predict：只做推理；eval 冻结模型状态，inference_mode 关闭梯度�
 
 ## 本轮学习任务和停止条件
 
-运行 make_demo 和 inspect_baseline 后，观察：
+运行 make_demo 和 _inspect_baseline 后，观察：
 
 - 对照预测深度和真实深度，远近关系是否一致？灰度统一 0-5 米，越亮越远，缺失值为紫色。
 - 对照投影、mask、填洞结果：黑洞消失的位置是否出现颜色拉长或前后景混合？
