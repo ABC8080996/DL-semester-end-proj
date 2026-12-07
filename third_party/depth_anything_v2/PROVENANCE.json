@@ -1,0 +1,25 @@
+{
+  "code_repository": "https://github.com/DepthAnything/Depth-Anything-V2",
+  "code_revision": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+  "upstream_source_sha256": {
+    "metric_depth/depth_anything_v2/dinov2.py": "0ceeaecd4e8026f8218694014642515fb7a0943c1833b75edc91ae7a79ac9690",
+    "metric_depth/depth_anything_v2/dinov2_layers/__init__.py": "e3c28c7b775165b6844000eb69f44d104d6c3803ac7da5d59f6ac3ecfb46d9d8",
+    "metric_depth/depth_anything_v2/dinov2_layers/attention.py": "0d2410ce8b8b4499a6b0cdab939ae2bceab8971efd8660d999b0f3088f28cbf7",
+    "metric_depth/depth_anything_v2/dinov2_layers/block.py": "093266ea08084c7cce7b8ddd779ecfaaa13055735faa8a7d68b5924f385b395b",
+    "metric_depth/depth_anything_v2/dinov2_layers/drop_path.py": "949100aac4d9c19c9d65319dbd362886c5d46a72d7586ba4fd500e9f1d51570c",
+    "metric_depth/depth_anything_v2/dinov2_layers/layer_scale.py": "356817b5d1390737128cbcc03a5333fd3060b73beae478772282ccb851d0ef85",
+    "metric_depth/depth_anything_v2/dinov2_layers/mlp.py": "c18c5b3f021408597a473bb710070ec3fb3b39f5a2e42e88ae83ced425a608b5",
+    "metric_depth/depth_anything_v2/dinov2_layers/patch_embed.py": "b3f82e19926c9cfb63f10136aca5e8a723bde1ad62dae1d04f90d405f9439baf",
+    "metric_depth/depth_anything_v2/dinov2_layers/swiglu_ffn.py": "df81d9901240214edc1831ce1b77558dcd6227b29a2f000fc5f546df55d2d09a",
+    "metric_depth/depth_anything_v2/dpt.py": "120698fd0ad9a4d169b4b9ef26035ad0cb11eed4089af53e07e38f5717024b1d",
+    "metric_depth/depth_anything_v2/util/blocks.py": "351aa24b8af4bef923ebe3bed5e5e8503b08e39bf06ee045d6444a485a2036a8"
+  },
+  "weight_repository": "https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Hypersim-Small",
+  "weight_revision": "3bc65d4e14a6786a61acec16453c50e12bf5f338",
+  "weight_sha256": "b782898d8a3e8be1f639de33837ed85e9b4b73e40f8f5e5cd99067588d722545",
+  "weight_license": "Apache-2.0 (Small model card)",
+  "adaptations": [
+    "Removed OpenCV/torchvision image helper imports and methods from dpt.py; forward and trained parameters unchanged.",
+    "Preprocessing is implemented with torch in model.py; short-side resolution is an explicit baseline setting."
+  ]
+}

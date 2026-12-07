@@ -1,0 +1,24 @@
+# 本地环境、数据和生成结果不进 Git；可重现的小型证据放在 docs/baselines/。
+.venv/
+venv/
+Lib/
+Scripts/
+Include/
+share/
+pyvenv.cfg
+__pycache__/
+*.py[cod]
+.pytest_cache/
+raw_tum/
+depth_data/
+outputs/
+submissions/
+*.pt
+*.pth
+*.part
+*.zip
+*.tar
+*.tar.gz
+.aws/
+.env
+.env.*
