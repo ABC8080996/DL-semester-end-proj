@@ -1,0 +1,129 @@
+xFormers not available
+xFormers not available
+Validation: 8/96; model time 3.214s for 8 pairs
+Validation: 16/96; model time 3.123s for 8 pairs
+Validation: 24/96; model time 2.908s for 8 pairs
+Validation: 32/96; model time 2.936s for 8 pairs
+Validation: 40/96; model time 3.032s for 8 pairs
+Validation: 48/96; model time 2.905s for 8 pairs
+Validation: 56/96; model time 2.873s for 8 pairs
+Validation: 64/96; model time 2.949s for 8 pairs
+Validation: 72/96; model time 2.871s for 8 pairs
+Validation: 80/96; model time 2.884s for 8 pairs
+Validation: 88/96; model time 2.947s for 8 pairs
+Validation: 96/96; model time 2.864s for 8 pairs
+{
+  "status": "completed",
+  "completed_at": "2026-12-07T22:20:56.278318+08:00",
+  "baseline": "A0",
+  "split": "val",
+  "count": 96,
+  "git_commit": "dd81b9da467d7a8a5219a61b154553b60b3d1b1d",
+  "runtime_base_commit": "a141f46f9c6d034619000f52071af732b7a7f110",
+  "model_pt_sha256": "0e5e40798663355387925bc5dba956b0e12bf84fcc0617d9afb0495576ce6467",
+  "val_npz_sha256": "f9ef8430e28f680d7ee65ed1703454567d315dbeeab247e8723fb6c9b59ebe67",
+  "depth_config": {
+    "input_short_side": 266,
+    "max_depth": 20.0,
+    "min_depth": 0.1
+  },
+  "metrics_all_target_pixels": {
+    "copy_source": {
+      "mse": 0.12829060679923635,
+      "mae": 0.25742477439320594,
+      "psnr_db": 8.918051406991092,
+      "ssim": 0.20840205943108078
+    },
+    "projection_black_holes": {
+      "mse": 0.10052121892355365,
+      "mae": 0.1759990650141288,
+      "psnr_db": 9.9774225377859,
+      "ssim": 0.41618136159814006
+    },
+    "a0_simple_fill": {
+      "mse": 0.03028851495366776,
+      "mae": 0.09594905895355194,
+      "psnr_db": 15.18722019609967,
+      "ssim": 0.6265163836156943
+    }
+  },
+  "region_diagnostics_same_projection_mask": {
+    "copy_source": {
+      "holes": {
+        "rgb_values": 1393824,
+        "mse": 0.14363526059918347,
+        "mae": 0.2819265435181603,
+        "psnr_db": 8.427389333258281
+      },
+      "valid_projection": {
+        "rgb_values": 4135776,
+        "mse": 0.12311920807308255,
+        "mae": 0.24916727837581515,
+        "psnr_db": 9.096741866349632
+      }
+    },
+    "a0_simple_fill": {
+      "holes": {
+        "rgb_values": 1393824,
+        "mse": 0.07819148887014497,
+        "mae": 0.17860591292433387,
+        "psnr_db": 11.068405172457314
+      },
+      "valid_projection": {
+        "rgb_values": 4135776,
+        "mse": 0.01414443105836976,
+        "mae": 0.06809235036271648,
+        "psnr_db": 18.494145167951753
+      }
+    }
+  },
+  "projection_coverage": 0.7479340277777777,
+  "hole_pixels": 464608,
+  "valid_pixels": 1378592,
+  "changed_valid_rgb_values": 0,
+  "local_timing": {
+    "model_import_and_load_seconds": 0.44090579997282475,
+    "total_model_stage_seconds": 35.50529629987432,
+    "mean_seconds_per_target": 0.36984683645702415,
+    "batch_stage_seconds": [
+      3.2141770999878645,
+      3.123489499965217,
+      2.9076712000533007,
+      2.9364058999926783,
+      3.0316973999724723,
+      2.905128100013826,
+      2.8730890000006184,
+      2.948644099989906,
+      2.870572199986782,
+      2.8835880999686196,
+      2.947120899974834,
+      2.863712799968198
+    ],
+    "note": "run_stages timer includes depth, projection, fill and diagnostic staging; excludes metrics/plotting. Local Windows CPU, not teacher grading."
+  },
+  "runtime_bytes": 99288902,
+  "parameters": 24785089,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "python": "3.13.5",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "threads": 1,
+    "cuda_available": false
+  },
+  "fixed_indices": [
+    0,
+    24,
+    48,
+    72,
+    95
+  ],
+  "prediction_archive_sha256": "f1675380f86f982942f2c7f3bc42d95a27fd50c5eff27d9670d5df64153ed551",
+  "limitations": [
+    "Validation only, no public-test or hidden-test evaluation.",
+    "Pixel metrics do not fully measure perceptual realism or temporal consistency.",
+    "Projection mask indicates coverage, not true target-view visibility or correctness.",
+    "A0 is a baseline, not a failed attempt or final coursework submission."
+  ]
+}

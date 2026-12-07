@@ -1,0 +1,56 @@
+{
+  "baseline": "A0: frozen metric depth + nearest-pixel projection + four-neighbour mean fill",
+  "started_at": "2026-12-07T22:20:14.763584+08:00",
+  "git_commit": "dd81b9da467d7a8a5219a61b154553b60b3d1b1d",
+  "runtime_base_tag": "a0-before-learned-fill",
+  "runtime_base_commit": "a141f46f9c6d034619000f52071af732b7a7f110",
+  "evaluation_script_sha256": "fcb2bc04052b3bf80bb830974ceb727c57ab33249ae16c465b8be0df790f6d16",
+  "split": "val",
+  "batch_size": 8,
+  "requested_threads": 1,
+  "fixed_indices": [
+    0,
+    24,
+    48,
+    72,
+    95
+  ],
+  "sample_selection": "Fixed indices chosen before this run; not sorted by model quality.",
+  "metrics": {
+    "full_image": "Unmodified grading.metrics.ImageMetrics: dataset-aggregated PSNR, SSIM, MSE, MAE.",
+    "regions": "RGB errors pooled over hole/valid pixels using the SAME frozen projection mask; diagnostics only.",
+    "coverage": "Occupied target pixels / all target pixels; never a correctness score.",
+    "timing": "Model import/load and run_stages wall time separated from metrics and plotting; local CPU only."
+  },
+  "runtime_sha256": {
+    "baseline_geometry.py": "d1c41079dea6f670399032f1d352a3bb5746131a639a4f2ea991ddc73c4b6a3a",
+    "model.pt": "0e5e40798663355387925bc5dba956b0e12bf84fcc0617d9afb0495576ce6467",
+    "model.py": "a70ef4a704d8dd620d4e7b6b7642e045acefd6f1f088816e1705371488a41a88",
+    "third_party/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "third_party/depth_anything_v2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "third_party/depth_anything_v2/dinov2.py": "0ceeaecd4e8026f8218694014642515fb7a0943c1833b75edc91ae7a79ac9690",
+    "third_party/depth_anything_v2/dinov2_layers/__init__.py": "e3c28c7b775165b6844000eb69f44d104d6c3803ac7da5d59f6ac3ecfb46d9d8",
+    "third_party/depth_anything_v2/dinov2_layers/attention.py": "0d2410ce8b8b4499a6b0cdab939ae2bceab8971efd8660d999b0f3088f28cbf7",
+    "third_party/depth_anything_v2/dinov2_layers/block.py": "093266ea08084c7cce7b8ddd779ecfaaa13055735faa8a7d68b5924f385b395b",
+    "third_party/depth_anything_v2/dinov2_layers/drop_path.py": "949100aac4d9c19c9d65319dbd362886c5d46a72d7586ba4fd500e9f1d51570c",
+    "third_party/depth_anything_v2/dinov2_layers/layer_scale.py": "356817b5d1390737128cbcc03a5333fd3060b73beae478772282ccb851d0ef85",
+    "third_party/depth_anything_v2/dinov2_layers/mlp.py": "c18c5b3f021408597a473bb710070ec3fb3b39f5a2e42e88ae83ced425a608b5",
+    "third_party/depth_anything_v2/dinov2_layers/patch_embed.py": "b3f82e19926c9cfb63f10136aca5e8a723bde1ad62dae1d04f90d405f9439baf",
+    "third_party/depth_anything_v2/dinov2_layers/swiglu_ffn.py": "df81d9901240214edc1831ce1b77558dcd6227b29a2f000fc5f546df55d2d09a",
+    "third_party/depth_anything_v2/dpt.py": "bf228d16305ca826a29fb44048db071d44974ad784709358df67f410a74ddc40",
+    "third_party/depth_anything_v2/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "third_party/depth_anything_v2/PROVENANCE.json": "e94229777a177e4daf744f2b2d976fcf4e085f992a5cb19d39a02ff346a10be7",
+    "third_party/depth_anything_v2/util/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "third_party/depth_anything_v2/util/blocks.py": "351aa24b8af4bef923ebe3bed5e5e8503b08e39bf06ee045d6444a485a2036a8",
+    "third_party/depth_anything_v2/WEIGHT_MODEL_CARD.md": "b1cbcdb1d81290c5a7c7bd78adc0c3759c4648f1234fe63f8b3bede4b8d7e832"
+  },
+  "runtime_bytes": 99288902,
+  "course_metrics_sha256": "54c33bcd5e8cdc37cf9c5a5846849082281e5d6882ee07c67a7f43be1c9f3091",
+  "manifest_sha256": "2c91d8073e5250f0e2f6da7c2a1f492b6d0dba73f494332ae54f4af287fd2d6e",
+  "fixed_demo_sha256": {
+    "demo.gif": "254be30c8633d33d249b7a82070e1e1dba4f90c652334cc0e2e8a70c25e9698c",
+    "source.png": "6389022d4ca006e572f59290a2c7ecdad57ee8b4760c7dad4f13746d55c628e4",
+    "demo_camera.json": "7422ed86a65b07d0e8798cde55ef5ea18539bb0e028d489f3a6d47f1eea3d66c"
+  },
+  "fixed_demo_note": "Teacher make_demo.py, frozen A0 runtime, validation index 0, default 24 frames / amplitude 0.05m."
+}
