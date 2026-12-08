@@ -1,0 +1,46 @@
+{
+  "format": "a1-projection-cache-v1",
+  "split": "val",
+  "count": 2,
+  "source_count": 96,
+  "partial_for_smoke_only": true,
+  "created_at": "2026-12-08T16:27:19.154204+08:00",
+  "source_npz_sha256": "f9ef8430e28f680d7ee65ed1703454567d315dbeeab247e8723fb6c9b59ebe67",
+  "frontend": {
+    "a0_model_pt_sha256": "0e5e40798663355387925bc5dba956b0e12bf84fcc0617d9afb0495576ce6467",
+    "a0_backbone_sha256": "a70ef4a704d8dd620d4e7b6b7642e045acefd6f1f088816e1705371488a41a88",
+    "geometry_sha256": "d1c41079dea6f670399032f1d352a3bb5746131a639a4f2ea991ddc73c4b6a3a",
+    "third_party_py_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "depth_anything_v2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "depth_anything_v2/dinov2.py": "0ceeaecd4e8026f8218694014642515fb7a0943c1833b75edc91ae7a79ac9690",
+      "depth_anything_v2/dinov2_layers/__init__.py": "e3c28c7b775165b6844000eb69f44d104d6c3803ac7da5d59f6ac3ecfb46d9d8",
+      "depth_anything_v2/dinov2_layers/attention.py": "0d2410ce8b8b4499a6b0cdab939ae2bceab8971efd8660d999b0f3088f28cbf7",
+      "depth_anything_v2/dinov2_layers/block.py": "093266ea08084c7cce7b8ddd779ecfaaa13055735faa8a7d68b5924f385b395b",
+      "depth_anything_v2/dinov2_layers/drop_path.py": "949100aac4d9c19c9d65319dbd362886c5d46a72d7586ba4fd500e9f1d51570c",
+      "depth_anything_v2/dinov2_layers/layer_scale.py": "356817b5d1390737128cbcc03a5333fd3060b73beae478772282ccb851d0ef85",
+      "depth_anything_v2/dinov2_layers/mlp.py": "c18c5b3f021408597a473bb710070ec3fb3b39f5a2e42e88ae83ced425a608b5",
+      "depth_anything_v2/dinov2_layers/patch_embed.py": "b3f82e19926c9cfb63f10136aca5e8a723bde1ad62dae1d04f90d405f9439baf",
+      "depth_anything_v2/dinov2_layers/swiglu_ffn.py": "df81d9901240214edc1831ce1b77558dcd6227b29a2f000fc5f546df55d2d09a",
+      "depth_anything_v2/dpt.py": "bf228d16305ca826a29fb44048db071d44974ad784709358df67f410a74ddc40",
+      "depth_anything_v2/util/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "depth_anything_v2/util/blocks.py": "351aa24b8af4bef923ebe3bed5e5e8503b08e39bf06ee045d6444a485a2036a8"
+    }
+  },
+  "depth_config": {
+    "input_short_side": 266,
+    "max_depth": 20.0,
+    "min_depth": 0.1
+  },
+  "cache_sha256": "e8b471b453a34103ed903be4a17a3d1da5009676c7a77a69f9dc1fdd80523c8d",
+  "elapsed_seconds": 0.9845723999897018,
+  "a0_validation_outputs_exact_match": true,
+  "prediction_inputs": [
+    "source_images",
+    "source_intrinsics",
+    "target_intrinsics",
+    "target_from_source"
+  ],
+  "target_usage": "Training/validation label only. No source_depths read.",
+  "projection_coverage": 0.6786197916666666
+}

@@ -1,0 +1,53 @@
+{
+  "stage": "A1",
+  "date": "2026-12-08",
+  "status": "implementation-and-smoke-check-only",
+  "full_training_completed": false,
+  "quality_comparison_completed": false,
+  "fill_parameters": 118915,
+  "architecture": "5 -> 16/32/64 -> 3; GroupNorm4/ReLU; Sigmoid; known colors preserved",
+  "loss": "hole RGB MSE; denominator = 3 * number of hole pixels",
+  "training_smoke": {
+    "train_pairs": 2,
+    "val_pairs": 2,
+    "optimizer_updates": 2,
+    "parameters_changed": true,
+    "actual_training_and_validation_seconds": 0.3192136999568902
+  },
+  "interface_checks": {
+    "purpose": "smoke-test-not-quality",
+    "threads": 1,
+    "network_parameters": 24904004,
+    "fill_parameters": 118915,
+    "local_load_seconds": 0.30482819996541366,
+    "checked_batch_sizes": [
+      1,
+      2,
+      8
+    ],
+    "finite_rgb_range": true,
+    "valid_projected_pixels_unchanged": true,
+    "cache_and_live_frontend_exact_match": true,
+    "network_disabled_during_inference": true,
+    "backbone_frozen": true,
+    "a0_root_not_replaced": true,
+    "no_full_training_or_full_validation_performed": true
+  },
+  "unit_checks": {
+    "count": 5,
+    "passed": 5
+  },
+  "demo_frames": 4,
+  "artifacts_directory": "outputs/A1/smoke",
+  "formal_training_commands": "stages/a1/README.md",
+  "source_paths": {
+    "network.py": "stages\\a1\\network.py",
+    "objective.py": "stages\\a1\\objective.py",
+    "pipeline.py": "stages\\a1\\pipeline.py",
+    "model.py": "stages\\a1\\model.py",
+    "cache.py": "stages\\a1\\cache.py",
+    "train.py": "stages\\a1\\train.py",
+    "export.py": "stages\\a1\\export.py"
+  },
+  "note": "Not a successful quality experiment or failed attempt. Root A0 and frozen A0 evidence unchanged. Initial cache/depth exactness check mixed thread counts; rerun at the documented one-thread setting passed without model changes."
+}

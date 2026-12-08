@@ -2,7 +2,8 @@
 
 更新日期：2026-12-08。本文件是目录入口，适合新对话先阅读；作业要求仍以课程 README.md 为准。
 当前已实现并冻结 A0：预训练米制深度 -> 几何投影 -> 四邻域扩散填洞。
-A1（只改变空洞修补的小模型）尚未实现/训练。目录整理本身不改变模型方法或权重。
+A1（只改变空洞修补的小模型）代码与训练/导出链路已实现；仅完成2对样本、2次更新的冒烟核验，未完整训练。
+根目录模型仍为A0。A1独立位于stages/a1/，运行产物在outputs/A1/。
 
 ## 1. 先从哪里看
 
@@ -14,7 +15,8 @@ A1（只改变空洞修补的小模型）尚未实现/训练。目录整理本�
 | 看深度/投影/填洞各阶段 | tools/inspect_baseline.py |
 | 看已完成实验和关键数值 | docs/EXPERIMENT_LOG.md、docs/baselines/A0/report.md |
 | 找固定图片、GIF和A0恢复方法 | docs/baselines/A0/README.md |
-| 理解下一步补全设计 | docs/LEARNED_FILL_DISCUSSION.md（讨论稿，不是已实现代码） |
+| 理解补全设计推理 | docs/LEARNED_FILL_DISCUSSION.md（当前实现见stages/a1/） |
+| 阅读和运行A1 | stages/a1/README.md -> network.py、objective.py、train.py |
 | 找其余文档 | docs/README.md |
 
 ## 2. 实际目录与来源
@@ -47,6 +49,11 @@ world_model/
 ├── tests/                         [本项目] 程序行为检查，不是数据集test划分
 │   ├── test_geometry.py           恒等、位移、遮挡竞争、填洞等语义检查
 │   └── test_model_interface.py    真实权重接口、批次与相机控制检查
+├── stages/a1/                    [A1阶段] 小型补全网络、loss、缓存、训练、导出及独立检查
+│   ├── network.py、objective.py   核心网络与空洞MSE
+│   ├── pipeline.py、model.py      A1预测接口，根目录A0不替换
+│   ├── a0_backbone.py            冻结A0前端的源码副本，保持前端对照条件
+│   └── cache.py、train.py、export.py  A1专属命令，见本目录README
 ├── docs/                          [本项目] 学习说明、协议、讨论稿、实验记录
 │   └── baselines/A0/              已冻结并进入Git的小型结果证据
 │
@@ -64,7 +71,8 @@ world_model/
 │   │   └── demo/                  A0固定源图、GIF和轨迹
 │   ├── demo/                      make_demo默认输出，可被再次运行覆盖
 │   ├── pretrained/                官方原始下载权重
-│   └── maintenance/               工程整理的临时验证结果，不作为模型实验结论
+│   ├── maintenance/               工程整理的临时验证结果，不作为模型实验结论
+│   └── A1/                       A1专属缓存、训练与导出；smoke/仅程序核验，不是有效训练结果
 ├── .venv/                         本地Python环境，不进Git、不提交
 ├── .git/                          本地Git历史
 ├── .gitignore、.gitattributes      Git忽略和文本/二进制约定
@@ -142,7 +150,7 @@ docs/EXPERIMENT_LOG.md 的命令已更新为当前入口，历史结果保留原
 | 真实深度几何诊断 | geometric_projection | 已进行，不是正式预测 |
 | A0可运行系统 | model.py、baseline_geometry.py、third_party、model.pt | 已实现，推理不读真实深度/目标图 |
 | A0验证与冻结 | evaluate_baseline、docs/baselines/A0、outputs/baselines/A0 | 已完成，验证集96对 |
-| A1学习式空洞补全 | docs/LEARNED_FILL_DISCUSSION.md | 讨论稿，整理时尚未实现/训练 |
+| A1学习式空洞补全 | stages/a1/、docs/experiments/A1/ | 网络/训练/导出代码就绪，仅冒烟检查；完整训练待用户运行 |
 | 最终交付 | train.py、train.log、report.pdf、正式评测报告、members.json、视频等 | 尚未齐备 |
 
 当前预测必需：model.py、baseline_geometry.py、model.pt、third_party/（含许可和来源）。
