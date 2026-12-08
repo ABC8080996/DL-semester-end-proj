@@ -6,7 +6,7 @@
 |---|---|---|
 | BASELINE.md | A0模型流程、运行命令和学习观察点 | 当前使用说明，命令随目录更新 |
 | BASELINE_PROTOCOL.md | 冻结哪些条件，指标如何计算与解释 | A0评估协议 |
-| EXPERIMENT_LOG.md | 实际做过的实验、决策、耗时与结论 | 历史记录；旧命令按PROJECT_MAP迁移 |
+| EXPERIMENT_LOG.md | 实际做过的实验、决策、耗时与结论 | 历史结果，命令使用当前入口 |
 | LEARNED_FILL_DISCUSSION.md | A1输入输出、损失和小网络的候选设计 | 讨论稿，不能当成已完成实验 |
 | baselines/A0/README.md | 固定指标、图像、动画的索引 | 已冻结证据；不按新结果覆盖 |
 | DIRECTORY_REORGANIZATION.md | 2026-12-08目录整理范围和验证结果 | 工程维护记录，不是失败尝试 |

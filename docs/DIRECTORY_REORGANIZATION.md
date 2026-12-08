@@ -26,15 +26,18 @@ A0 评估脚本移动后仍把验证数据从 `depth_data/` 读取，输出目�
 
 ## 验证
 
-- `python -m unittest discover -s tests -v`：6 项通过，包括真实权重接口检查。
-- 五个工具的直接脚本入口及 `python -m tools.<name> --help` 均从另一工作目录通过。
-- `observe_sample`、`geometric_projection`、`inspect_baseline` 从另一目录完成单样本运行，结果落入独立维护目录。
-- 权重准备工具在触及 checkpoint 写入前被截停，确认新路径仍解析根目录 `outputs/pretrained/`，没有重下载或重写权重。
-- 使用冻结的 `outputs/baselines/A0/runtime` 调用未修改的 `make_demo.py`，成功生成四帧 smoke-test 动画。
-- 评估脚本帮助入口在移动后正常；全96对复评属于可单独重跑的较长检查，不作为本次目录移动的必要输出，也不覆盖冻结A0结果。
+- `python -m unittest discover -s tests -v` 的 6 项几何与接口测试通过，接口检查使用真实本地权重。
+- 五个工具的帮助入口（直接脚本和 `python -m tools.<name>`）通过。
+- `observe_sample`、`geometric_projection`、`inspect_baseline` 从非项目工作目录完成单样本检查，产物指向独立 `outputs/maintenance/` 子目录。
+- 权重准备工具在 `torch.load` 前被拦截，确认移动后仍从根目录 `outputs/pretrained/` 定位源权重；没有下载、重写权重或访问网络。
+- 使用冻结的 `outputs/baselines/A0/runtime` 调用未修改的 `make_demo.py`，生成四帧 smoke-test 动画。
+- 移动后的 `tools/evaluate_baseline.py` 从根目录完整重算验证集96对，输出至 `outputs/maintenance/A0_after_tools_move/`，未覆盖冻结A0证据。
+- 新评估与冻结证据一致：A0 PSNR 15.1872201961 dB、SSIM 0.626516383616、MSE 0.0302885149537、MAE 0.0959490589536；预测包SHA256也相同。
+- 评估平均模型阶段耗时约0.3703秒/目标图（本机Windows CPU）；只用于确认脚本运行，不能当作教师统一环境数据。
 - 整理前后 `model.pt` SHA256 保持 `0e5e40798663355387925bc5dba956b0e12bf84fcc0617d9afb0495576ce6467`。
 
-独立 smoke-test 文件与日志位于 `outputs/maintenance/directory_reorganization_20261208/`，不进Git。
+独立 smoke-test 文件与日志位于 `outputs/maintenance/directory_reorganization_20261208/`，
+完整移动后评估位于 `outputs/maintenance/A0_after_tools_move/`；二者不进Git。
 实际 A0 模型阶段指标与冻结的 `docs/baselines/A0/` 不因本次整理而改变。
 
 ## 后续约定

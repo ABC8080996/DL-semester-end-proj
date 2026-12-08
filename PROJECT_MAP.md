@@ -131,8 +131,8 @@ prepare_model会写根目录model.pt，带--download还会写third_party；之�
 
 早期聊天中还出现过没有下划线的 observe_sample.py、geometric_projection.py、inspect_baseline.py，
 现在统一使用tools/下的名字。旧根目录不保留转发脚本，以免继续造成入口混淆。
-docs/EXPERIMENT_LOG.md保留当时实际运行的历史命令；docs/baselines/A0中的既有证据不重写。
-这些历史命令要用于当前工作树时，按上表调整脚本位置；历史Git标签里的布局仍为旧布局。
+docs/EXPERIMENT_LOG.md 的命令已更新为当前入口，历史结果保留原记录。
+历史 Git 标签仍使用旧布局，docs/baselines/A0 中的冻结证据按原样保存。
 
 ## 5. 阶段与提交边界
 
