@@ -1,5 +1,8 @@
 # 实验记录
 
+目录提示（2026-12-08）：自建脚本已移至 tools/。下方历史运行命令已更新为当前入口，不代表那次实验是从新路径启动。
+当前入口与旧路径对应关系见根目录 PROJECT_MAP.md；模型行为、A0标签和冻结证据不因整理改变。
+
 ## A0：预训练深度到简单填洞的演示链路（2026-12-07）
 
 用户决定：采用路线 A，本轮优先打通链路用于 2026-12-09 周三课堂展示，补全优化和失败尝试留到后续。
@@ -15,10 +18,10 @@ AI 实现选择：官方 Depth Anything V2 Metric Hypersim Small；短边 266；
 - model.pt SHA256：0e5e40798663355387925bc5dba956b0e12bf84fcc0617d9afb0495576ce6467。
 
 ```powershell
-.\.venv\Scripts\python.exe .\prepare_model.py --download
+.\.venv\Scripts\python.exe .\tools\prepare_model.py --download
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe .\make_demo.py
-.\.venv\Scripts\python.exe .\inspect_baseline.py --split val --index 0
+.\.venv\Scripts\python.exe .\tools\inspect_baseline.py --split val --index 0
 ```
 
 一线程核验通过启动环境 OMP_NUM_THREADS=1、MKL_NUM_THREADS=1；未在学生代码中更改 PyTorch 线程数。
@@ -54,7 +57,7 @@ NumPy 几何不可微，本轮不能直接用 RGB loss 反传训练深度网络�
 数据、虚拟环境、权重和 outputs 排除于 Git；运行快照本地保存并以权重 SHA256 关联。
 没有配置远程或上传任何材料。Git 已有的用户身份配置保持不变。
 
-命令：`.\.venv\Scripts\python.exe .\evaluate_baseline.py`。
+命令：`.\.venv\Scripts\python.exe .\tools\evaluate_baseline.py`。
 快照：outputs/baselines/A0/runtime；输入只选val全部96对；batch=8，一线程。
 固定图编号在评估前指定0/24/48/72/95，不按效果筛选。
 另用冻结运行文件调用未修改的make_demo保存24帧演示。

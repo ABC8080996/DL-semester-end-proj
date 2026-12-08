@@ -13,7 +13,8 @@ import sys
 import time
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 FIXED_INDICES = (0, 24, 48, 72, 95)
 RUNTIME_FILES = ("model.py", "baseline_geometry.py", "model.pt")
 

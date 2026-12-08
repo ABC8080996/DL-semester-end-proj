@@ -6,7 +6,7 @@
 ## 冻结什么
 
 1. Git 标签 a0-before-learned-fill 指向第一份运行代码，提交 a141f46。
-2. model.pt 不进 Git。evaluate_baseline.py 将它与推理代码复制到 outputs/baselines/A0/runtime，记录 SHA256。
+2. model.pt 不进 Git。tools/evaluate_baseline.py 将它与推理代码复制到 outputs/baselines/A0/runtime，记录 SHA256。
 3. 固定配置、源代码、课程指标实现哈希、数据 manifest 与 val.npz 哈希、命令、环境和计时条件。
 4. 验证集全部 96 对参与指标；图像编号在运行前固定为 0、24、48、72、95。
 5. 保存预测数组与投影 mask、逐样本表格、汇总指标和观察图，便于与后续补全直接比较。
@@ -33,7 +33,7 @@ mask 表示“有源点投影至此”，不等于“该点真实可见/正确�
 ## 运行
 
 ```powershell
-.\.venv\Scripts\python.exe .\evaluate_baseline.py
+.\.venv\Scripts\python.exe .\tools\evaluate_baseline.py
 ```
 
 默认输出目录已存在就拒绝覆盖，防止基线证据被替换。

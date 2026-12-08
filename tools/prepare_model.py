@@ -125,7 +125,7 @@ def main():
     args = parser.parse_args()
     if args.input_short_side < 56 or args.input_short_side % 14:
         parser.error("input-short-side must be a multiple of 14 and at least 56")
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     raw_path = fetch_official_assets(root) if args.download else root / "outputs" / "pretrained" / WEIGHT_NAME
     if not raw_path.is_file():
         parser.error("Missing official weights; run with --download first.")

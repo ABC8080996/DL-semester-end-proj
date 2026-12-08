@@ -10,8 +10,9 @@ def main():
     parser = argparse.ArgumentParser(description="观察 NPZ 中的一对源图与目标图")
     parser.add_argument("--split", choices=("train", "val", "test"), default="train")
     parser.add_argument("--index", type=int, default=0, help="样本编号，从 0 开始")
+    parser.add_argument("--output", type=Path, help="可选输出目录；默认保存在项目 outputs/observations 下")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
 
     # NPZ 类似一个字典：字段名是键，对应的值是 NumPy 数组。
     with np.load(root / "depth_data" / f"{args.split}.npz", allow_pickle=False) as data:
@@ -31,7 +32,7 @@ def main():
         print("目标相机内参：\n", data["target_intrinsics"][args.index])
         print("源坐标到目标坐标的变换：\n", data["target_from_source"][args.index])
 
-    output = root / "outputs" / "observations" / f"{args.split}_{args.index:04d}"
+    output = args.output or root / "outputs" / "observations" / f"{args.split}_{args.index:04d}"
     output.mkdir(parents=True, exist_ok=True)
 
     # Pillow 保存 RGB 图像需要 HWC：(3,120,160) -> (120,160,3)。

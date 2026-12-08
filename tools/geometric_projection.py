@@ -5,6 +5,11 @@
 import argparse
 import json
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+# 同时支持 python tools/xxx.py、python -m tools.xxx 和从其他工作目录启动。
+sys.path.insert(0, str(ROOT))
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -92,9 +97,10 @@ def main():
     parser = argparse.ArgumentParser(description="真实深度驱动的单样本几何投影诊断")
     parser.add_argument("--split", choices=("train", "val", "test"), default="train")
     parser.add_argument("--index", type=int, default=0, help="样本编号，从 0 开始")
+    parser.add_argument("--output", type=Path, help="可选输出目录；默认保存在项目 outputs/geometry_projection 下")
     args = parser.parse_args()
 
-    root = Path(__file__).resolve().parent
+    root = ROOT
     data, manifest = load_split(root / "depth_data", args.split)
     count = len(data["source_images"])
     if not 0 <= args.index < count:
@@ -121,7 +127,7 @@ def main():
         source, depth, source_k, target_k, pose
     )
 
-    output_dir = root / "outputs" / "geometry_projection" / f"{args.split}_{args.index:04d}"
+    output_dir = args.output or root / "outputs" / "geometry_projection" / f"{args.split}_{args.index:04d}"
     output_dir.mkdir(parents=True, exist_ok=True)
     Image.fromarray(source.transpose(1, 2, 0)).save(output_dir / "source.png")
     Image.fromarray(target.transpose(1, 2, 0)).save(output_dir / "target.png")

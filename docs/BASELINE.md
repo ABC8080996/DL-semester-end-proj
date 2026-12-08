@@ -12,7 +12,7 @@
 
 ```powershell
 .\.venv\Scripts\python.exe .\make_demo.py
-.\.venv\Scripts\python.exe .\_inspect_baseline.py --split val --index 0
+.\.venv\Scripts\python.exe .\tools\inspect_baseline.py --split val --index 0
 ```
 
 默认动画：outputs/demo/demo.gif；同行保存 source.png 和 demo_camera.json。
@@ -23,7 +23,7 @@
 重新准备模型（只有此步骤联网）：
 
 ```powershell
-.\.venv\Scripts\python.exe .\prepare_model.py --download
+.\.venv\Scripts\python.exe .\tools\prepare_model.py --download
 ```
 
 已有原始权重 outputs/pretrained/*.pth 时可去掉 --download，仅重新包装 checkpoint。
@@ -44,7 +44,7 @@ predict：只做推理；eval 冻结模型状态，inference_mode 关闭梯度�
 
 ## 本轮学习任务和停止条件
 
-运行 make_demo 和 _inspect_baseline 后，观察：
+运行 make_demo 和 tools/inspect_baseline.py 后，观察：
 
 - 对照预测深度和真实深度，远近关系是否一致？灰度统一 0-5 米，越亮越远，缺失值为紫色。
 - 对照投影、mask、填洞结果：黑洞消失的位置是否出现颜色拉长或前后景混合？
@@ -68,6 +68,6 @@ predict：只做推理；eval 冻结模型状态，inference_mode 关闭梯度�
 ## 提交前需保留的运行文件
 
 model.py、model.pt、baseline_geometry.py、third_party/（含许可及来源）。
-prepare_model.py 是重现权重准备/适配的脚本，不是训练代码。
+tools/prepare_model.py 是重现权重准备/适配的脚本，不是训练代码。
 最终课程所需 train.py、train.log、报告、评测报告和录屏等仍须在后续补齐，不能将当前版本称为完整作业交付。
 不要直接用整个工作目录做 submission：raw_tum、虚拟环境及下载的原始权重不是预测所需文件。

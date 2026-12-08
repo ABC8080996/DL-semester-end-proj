@@ -3,7 +3,11 @@ import argparse
 import json
 from pathlib import Path
 import platform
+import sys
 import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -28,8 +32,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=("train", "val"), default="val")
     parser.add_argument("--index", type=int, default=0)
+    parser.add_argument("--output", type=Path, help="可选输出目录；默认保存在项目 outputs/baseline 下")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parent
+    root = ROOT
     # 线程数由启动环境或课程工具控制，本项目代码不更改 PyTorch 线程设置。
     with np.load(root / "depth_data" / f"{args.split}.npz", allow_pickle=False) as data:
         if not 0 <= args.index < len(data["sample_ids"]):
@@ -55,7 +60,7 @@ def main():
     mask = stages["mask"][0].numpy()
     filled = stages["filled"][0].numpy()
 
-    output = root / "outputs" / "baseline" / f"{args.split}_{args.index:04d}"
+    output = args.output or root / "outputs" / "baseline" / f"{args.split}_{args.index:04d}"
     output.mkdir(parents=True, exist_ok=True)
     pictures = [
         ("1 Source RGB", rgb_image(source)),

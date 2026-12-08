@@ -77,7 +77,7 @@ class ViewSynthesizer:
         # 仅从 path 读取本地 checkpoint；不下载、不依赖机器上的绝对路径。
         checkpoint = torch.load(path, map_location="cpu", weights_only=True)
         if checkpoint.get("format") != "view-synthesis-baseline-v1":
-            raise ValueError("Unsupported checkpoint format; run prepare_model.py.")
+            raise ValueError("Unsupported checkpoint format; run tools/prepare_model.py.")
         self.network = RouteANetwork(checkpoint["config"])
         self.network.depth_model.load_state_dict(checkpoint["depth_state_dict"], strict=True)
         self.network.eval().requires_grad_(False)
